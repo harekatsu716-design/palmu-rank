@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ランクメーター計算機</title>
 <meta name="claude:search" content="パルムの7日間ランクメーター計算機。パルムの画面の現在ポイント・リセットまでの日数・保証ボーダーを入力すると、キープやアップまで必要な残りポイントと取り方の例が出る。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;900&display=swap">
 <style>
-:root{color-scheme:light;--bg:#eef0fb;--card:#fff;--ink:#1d1b4b;--sub:#62618a;--line:#d5d7ee;--down:#d93a63;--keep:#1c8f7a;--up:#b87400;--on:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14132b;--card:#201f42;--ink:#eeeefe;--sub:#a9a8d0;--line:#38376a;--down:#ff7a9a;--keep:#4fd1b8;--up:#ffc04d;--on:#14132b}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#14132b;--card:#201f42;--ink:#eeeefe;--sub:#a9a8d0;--line:#38376a;--down:#ff7a9a;--keep:#4fd1b8;--up:#ffc04d;--on:#14132b}
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#2b2024;--sub:#7a6a70;--line:#e6d9dd;--down:#c4264f;--keep:#1f7a63;--up:#9a5b00;--on:#fff;--pink:#ffb3c4;--soft:#fff0f3}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1d181a;--card:#1d181a;--ink:#f7eef0;--sub:#b8a8ad;--line:#463a3e;--down:#ff7a9a;--keep:#6fd3b8;--up:#ffc04d;--on:#1d181a;--pink:#8f4255;--soft:#2b2225}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1d181a;--card:#1d181a;--ink:#f7eef0;--sub:#b8a8ad;--line:#463a3e;--down:#ff7a9a;--keep:#6fd3b8;--up:#ffc04d;--on:#1d181a;--pink:#8f4255;--soft:#2b2225}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif}
@@ -64,6 +65,25 @@ th,td{padding:3px 4px}
 .head{display:flex;gap:8px;align-items:center}.head .goalsel{flex:1;margin:0}
 td select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 4px}
 .short{color:var(--down);font-weight:700;margin:6px 0 0}
+body,button,input,select{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+body{font-weight:500}
+main{padding:0 14px 16px}
+main>p:first-child{padding-top:6px}
+h1{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900;margin:2px 0 8px;padding-bottom:8px;border-bottom:6px solid var(--pink)}
+h1::before{content:"";flex:none;width:34px;height:25px;border:2px solid var(--ink);border-radius:50%;background:radial-gradient(ellipse 3px 5px at 34% 50%,var(--ink) 96%,transparent),radial-gradient(ellipse 3px 5px at 66% 50%,var(--ink) 96%,transparent),var(--pink)}
+section{background:none;border-radius:0;padding:12px 0;margin:0;border-bottom:1px dashed var(--line)}
+button,.row input,.row select,input#score,.borders input,td select{border:2px solid var(--ink);border-radius:4px;background:var(--bg)}
+.goalsel{gap:0}.goalsel button{border-radius:0;font-weight:900}
+.goalsel button+button{border-left:0}
+.goalsel button[aria-pressed="true"]{background:var(--pink);color:var(--ink);border-color:var(--ink)}
+.diff{font-size:30px;font-weight:900}
+table{border-top:2px solid var(--ink)}
+th{font-size:11px;color:var(--sub)}
+th,td{border-bottom:1px solid var(--line);padding:5px 4px}
+tr:nth-child(2) td{background:var(--soft)}
+tr:last-child th{border-bottom:2px solid var(--ink);font-size:14px;color:var(--ink)}
+.rem b{font-weight:900}
+#reset{margin:10px 0!important;border-width:1px;border-color:var(--line);color:var(--sub)}
 </style>
 </head>
 <body>
