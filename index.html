@@ -72,8 +72,9 @@ main>p:first-child{padding-top:6px}
 h1{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900;margin:2px 0 8px;padding-bottom:8px;border-bottom:6px solid var(--pink)}
 h1::before{content:"";flex:none;width:34px;height:25px;border:2px solid var(--ink);border-radius:50%;background:radial-gradient(ellipse 3px 5px at 34% 50%,var(--ink) 96%,transparent),radial-gradient(ellipse 3px 5px at 66% 50%,var(--ink) 96%,transparent),var(--pink)}
 section{background:none;border-radius:0;padding:12px 0;margin:0;border-bottom:1px dashed var(--line)}
-button,.row input,.row select,input#score,.borders input,td select{border:2px solid var(--ink);border-radius:4px;background:var(--bg)}
+button,.row input,.row select,input#score,.borders input,td select{border:2px solid var(--ink);border-radius:14px;background:var(--bg)}
 .goalsel{gap:0}.goalsel button{border-radius:0;font-weight:900}
+.goalsel button:first-child{border-radius:14px 0 0 14px}.goalsel button:last-child{border-radius:0 14px 14px 0}
 .goalsel button+button{border-left:0}
 .goalsel button[aria-pressed="true"]{background:var(--pink);color:var(--ink);border-color:var(--ink)}
 .diff{font-size:30px;font-weight:900}
@@ -84,6 +85,12 @@ tr:nth-child(2) td{background:var(--soft)}
 tr:last-child th{border-bottom:2px solid var(--ink);font-size:14px;color:var(--ink)}
 .rem b{font-weight:900}
 #reset{margin:10px 0!important;border-width:1px;border-color:var(--line);color:var(--sub)}
+.road{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-size:12px}
+.track{position:relative;flex:1;height:10px;margin:0 18px;border:2px solid var(--ink);border-radius:8px}
+#walked{display:block;height:100%;background:var(--pink);border-radius:8px;width:0;transition:width .4s}
+#pig{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:34px;height:25px;border:2px solid var(--ink);border-radius:50%;transition:left .4s;background:radial-gradient(ellipse 3px 5px at 34% 50%,var(--ink) 96%,transparent),radial-gradient(ellipse 3px 5px at 66% 50%,var(--ink) 96%,transparent),var(--pink)}
+#msg{margin:0 0 8px;padding:8px 12px;border-radius:14px;background:var(--soft);font-size:17px;font-weight:900;text-align:center}
+#msg:empty{display:none}
 </style>
 </head>
 <body>
@@ -116,6 +123,8 @@ tr:last-child th{border-bottom:2px solid var(--ink);font-size:14px;color:var(--i
 <section id="result">
   <p id="today"></p>
   <div class="head"><div id="headtext" aria-live="polite"></div><div class="goalsel" role="group" aria-label="目標"><button data-g="keep">ランクキープ</button><button data-g="up">ランクアップ</button></div></div>
+  <div class="road" aria-hidden="true"><div class="track"><i id="walked"></i><span id="pig"></span></div><b>ゴール</b></div>
+  <p id="msg"></p>
   <div id="plan"></div>
 </section>
 
@@ -161,7 +170,7 @@ function render(){
   const v=s.b.map(num),cur=num(s.score)||0,f=x=>x.toLocaleString();
   $('remain').innerHTML=[2,4,6].map((pt,i)=>`<div class="rem">+${pt}<b>${v[i]===null?'—':v[i]>cur?f(v[i]-cur):'達成'}</b></div>`).join('');
   shown=[];
-  let head,out='';
+  let head,out='',msg='';
   if(need<=0)head=`<div class="diff">${name}達成</div><small>追加のスコアは必要ありません。</small>`;
   else if(need>rem*6)head=`<div class="diff">あと${need}pt</div><small>残り${rem}日では届きません。</small>`;
   else{
@@ -185,6 +194,7 @@ function render(){
       const c=x==='s'?0:(i?cost:today)[x];
       if(x!=='s'){after-=x;sum+=c}
       const score=x==='s'?'—':x===1?'配信のみ':has?(c?f(c):'達成済み'):'-';
+      if(!i)msg=x==='s'?'今日はスキップでおやすみ':x===1?'今日は配信すればOK（+1）':!has?`今日の目標は+${x}`:c?`今日はあと ${f(c)} で+${x}！`:`今日の+${x}は達成ずみ！`;
       const opts=[6,4,2,1,'s'].map(o=>`<option value="${o}"${o===x?' selected':''}>${o==='s'?'スキップ':'+'+o}</option>`).join('');
       return `<tr><td>${day(i)}</td><td><select data-i="${i}" aria-label="${day(i)}のポイント">${opts}</select></td><td>${score}</td><td>${after>0?'あと'+after+'pt':'達成'}</td></tr>`;
     }).join('');
@@ -196,6 +206,9 @@ function render(){
   $('today').textContent=`今日 ${day(0)}・最終日 ${day(shown.length?shown.length-1:+s.left)}`;
   $('headtext').innerHTML=head;
   $('plan').innerHTML=out;
+  const done=Math.min(100,total/(goal==='up'?18:12)*100)+'%';
+  if($('pig').style){$('pig').style.left=done;$('walked').style.width=done}
+  $('msg').textContent=need<=0?'ゴール！おつかれさま':msg;
   try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
 }
 for(let n=6;n>=0;n--)$('left').add(new Option(n?`あと${n}日`:'今日が最終日',n));
