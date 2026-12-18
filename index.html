@@ -95,7 +95,7 @@ tr:last-child th{border-bottom:2px solid var(--ink);font-size:14px;color:var(--i
 </head>
 <body>
 <main>
-<p style="margin:0;text-align:right;font-size:11px;color:var(--sub)">2026/12/13時点のランクボーダー参照</p>
+<p style="margin:0;text-align:right;font-size:11px;color:var(--sub)">2026/12/19時点のランクボーダー参照</p>
 <h1>ランクメーター計算機</h1>
 <section>
   <div class="grid">
@@ -133,9 +133,10 @@ tr:last-child th{border-bottom:2px solid var(--ink);font-size:14px;color:var(--i
 <script>
 const KEY='palmu-meter2',$=id=>document.getElementById(id);
 const init=()=>({pt:'',score:'',left:'6',locked:false,goal:'keep',sel:[],selDate:'',rank:'',b:['','','']});
-const TABLE={D:['276','613','1,757'],C1:['1,481','4,824','13.8k'],C2:['4,224','9,286','28.3k'],C3:['8,631','17.7k','41.5k'],B1:['18.6k','43.2k','83.4k'],B2:['29.3k','63.4k','133K'],B3:['46.5k','90.3k','156K'],A1:['63.5k','117K','259K'],A2:['84.3k','164K','303K'],A3:['113K','221K','382K'],A4:['141K','272K','458K'],A5:['194K','351K','551K'],S:['271K','493K','818K'],SS:['549K','668K','1.22M']};
+const TABLE={D:['276','613','1,757'],C1:['1,557','4,566','14.5k'],C2:['4,428','9,716','28.6k'],C3:['9,071','18.6k','43.7k'],B1:['19.6k','44.5k','87.5k'],B2:['30.7k','66.6k','131K'],B3:['46.2k','89.9k','158K'],A1:['65.6k','117K','252K'],A2:['86.6k','168K','303K'],A3:['112K','222K','377K'],A4:['144K','280K','456K'],A5:['187K','355K','562K'],S:['276K','502K','837K'],SS:['555K','671K','1.21M']};
 let s=init();
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.b)s={...init(),...v}}catch(e){}
+if(s.tv!=='1219'){s.tv='1219';if(TABLE[s.rank])s.b=[...TABLE[s.rank]]}
 const num=x=>{const m=String(x).replace(/[,\s]/g,'').match(/^(\d+(?:\.\d+)?)([km])?$/i);return m?Math.round(m[1]*({k:1e3,m:1e6}[(m[2]||'').toLowerCase()]||1)):null};
 function plan(need,n,cost,today,min){
   let best={0:{c:0,p:[]}};
